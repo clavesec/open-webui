@@ -18,6 +18,12 @@ on:
       - 'pyproject.toml'
       - 'uv.lock'
 
+# TPAI: onnxruntime-node's install script downloads CUDA EP binaries on
+# Linux/x64; that release asset now 404s and fails npm install/ci. The
+# frontend never uses the CUDA EP (CPU binaries ship in the npm package).
+env:
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+
 jobs:
   build:
     name: 'Format & Build Frontend'

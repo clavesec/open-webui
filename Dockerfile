@@ -31,6 +31,11 @@ WORKDIR /app
 RUN apk add --no-cache git
 
 COPY package.json package-lock.json ./
+# TPAI: onnxruntime-node's install script downloads CUDA EP binaries from a
+# GitHub release on Linux/x64; that asset now 404s and fails npm ci. This stage
+# only builds the frontend, so the CUDA EP is never needed (CPU binaries ship
+# in the npm package).
+ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 RUN npm ci
 
 COPY . .
